@@ -1,5 +1,5 @@
 #!name = 番茄小说去广告
-#!desc = 合并版：173 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；带 Argument 开关：底部AI互动剧拦截、开屏广告脚本过滤。以后只维护这一份。
+#!desc = 合并版：171 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；带 Argument 开关：底部AI互动剧拦截、开屏广告脚本过滤。以后只维护这一份。
 #!author = 000Nu11
 #!homepage = https://github.com/000Nu11/fanqie-qx-rewrite
 #!system = iOS
@@ -8,8 +8,8 @@
 # 更新 2026-11-09：评论区时好时坏（点开偶现网络错误，多点几次能出来），按观察清单先撤 tnc3 批 9 条（tnc3-aliec2/alisc1.snssdk.com、tnc3 toutiaoapi x4、tnc3 bytedance x3）；DOMAIN 165→156 条；若评论区恢复正常，这 9 条不再加回
 # 更新 2026-11-10：用户抓包淘宝广告弹出时同步出现的 10 个阿里/字节域名（lf3-analytics.bytescm.com、o.alicdn.com、ynuf.aliapp.org、umdcv4.taobao.com、gm.mmstat.com、fourier.alibaba/taobao.com、huodong.taobao.com、ud.click.taobao.com、sf3-cdn-tos.douyinstatic.com）；DOMAIN 156→166 条；o.alicdn.com / sf3-cdn-tos.douyinstatic.com 是 CDN，若图片异常先撤这两条；同日补 tanx.com 后缀 1 条（ef-dongfeng.tanx.com:80 漏网），DOMAIN 166→167 条
 # 更新 2026-12-06：+1 tobapplog.ctobsnssdk.com（字节海外 SDK applog 埋点，用户批准加，异常先撤这条）；DOMAIN 167→168 条
-# 更新 2026-12-23：ByteDance 对照 +8 条，DOMAIN 168→176→173 条（电商素材3条撤）
-# 更新 2026-12-23：加 Argument 开关（底部AI互动剧拦截 ecombdapi/open.douyin 走 Rewrite reject、开屏脚本过滤 enable 开关），脚本改新语法；DOMAIN 173 条
+# 更新 2026-12-23：ByteDance 对照 +8 条，DOMAIN 168→176→171 条（电商素材全撤）
+# 更新 2026-12-23：加 Argument 开关（底部AI互动剧拦截 ecombdapi/open.douyin 走 Rewrite reject、开屏脚本过滤 enable 开关），脚本改新语法；DOMAIN 171 条
 #!tag = 番茄小说,去广告
 #!type = normal
 
@@ -79,8 +79,6 @@ DOMAIN,pangolin-lq.snssdk.com,REJECT
 # 用户 Loon 记录补充（2026-10-26，底部双11商城横幅）
 DOMAIN,webcast5-open-lq.douyin.com,REJECT
 DOMAIN,webcast3-open-lq.douyin.com,REJECT
-DOMAIN,p26-item.ecombdimg.com,REJECT
-DOMAIN,p3-aio.ecombdimg.com,REJECT
 
 # 2026-11-06 撤：api5-normal-lq（评论区转圈，用户下令撤）
 
