@@ -1,15 +1,20 @@
 #!name = 番茄小说去广告
-#!desc = 合并版：fanqie-loon 86 + hongguo-adblock 91 + DP 4.1，去重后 147 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；以后只维护这一份。
+#!desc = 合并版：168 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；带 Argument 开关：底部AI互动剧拦截、开屏广告脚本过滤。以后只维护这一份。
 #!author = 000Nu11
 #!homepage = https://github.com/000Nu11/fanqie-qx-rewrite
 #!system = iOS
 #!loon_version = 3.5.1(983)
-#!date = 2026-11-07
+#!date = 2026-12-23
 # 更新 2026-11-09：评论区时好时坏（点开偶现网络错误，多点几次能出来），按观察清单先撤 tnc3 批 9 条（tnc3-aliec2/alisc1.snssdk.com、tnc3 toutiaoapi x4、tnc3 bytedance x3）；DOMAIN 165→156 条；若评论区恢复正常，这 9 条不再加回
 # 更新 2026-11-10：用户抓包淘宝广告弹出时同步出现的 10 个阿里/字节域名（lf3-analytics.bytescm.com、o.alicdn.com、ynuf.aliapp.org、umdcv4.taobao.com、gm.mmstat.com、fourier.alibaba/taobao.com、huodong.taobao.com、ud.click.taobao.com、sf3-cdn-tos.douyinstatic.com）；DOMAIN 156→166 条；o.alicdn.com / sf3-cdn-tos.douyinstatic.com 是 CDN，若图片异常先撤这两条；同日补 tanx.com 后缀 1 条（ef-dongfeng.tanx.com:80 漏网），DOMAIN 166→167 条
 # 更新 2026-12-06：+1 tobapplog.ctobsnssdk.com（字节海外 SDK applog 埋点，用户批准加，异常先撤这条）；DOMAIN 167→168 条
+# 更新 2026-12-23：加 Argument 开关（底部AI互动剧拦截 ecombdapi/open.douyin 走 Rewrite reject、开屏脚本过滤 enable 开关），脚本改新语法；DOMAIN 仍 168 条
 #!tag = 番茄小说,去广告
 #!type = normal
+
+[Argument]
+bottom_ad = switch,true,type=boolean,tag=底部AI互动剧拦截,desc=拦截 ecombdapi.com 与 open.douyin.com，关掉底部推广；异常时关此开关
+splash_filter = switch,true,type=boolean,tag=开屏广告脚本过滤,desc=api3/api5 JSON 广告字段过滤脚本；首页转圈/评论异常时关此开关
 
 [Rule]
 # 可莉原版（原封不动，DOMAIN 形式）
@@ -248,6 +253,9 @@ DOMAIN-SUFFIX,tanx.com,REJECT  # 阿里妈妈 Tanx 广告交易平台全子域
 # - 去重说明（11 条被更宽规则覆盖未收）：api-access.pangolin-sdk-toutiao.com（被 pangolin-sdk-toutiao.com 后缀盖）、p3/p6/p9-ad-sign.byteimg.com（被 -ad-sign.byteimg.com 关键词盖）、seeds-open/sdktt.data/ipip-gl1/cf-gl.comfylink.com（被 comfylink.com 盖）、vc-mirror/vc-brain.ndcpp.com（被 ndcpp.com 盖）、sd-gl.xinqiucc.com（被 xinqiucc.com 盖）。
 
 [Rewrite]
+# 底部 AI 互动剧推广伴随域名（2026-12-23 收进插件，Argument 开关 bottom_ad 控制；需 MitM 主机名配合）
+request if ${bottom_ad} == true && ${url} ~= /^https?:\/\/([a-z0-9-]+\.)?ecombdapi\.com\// then reject
+request if ${bottom_ad} == true && ${url} ~= /^https?:\/\/open\.douyin\.com\// then reject
 # 穿山甲素材域名已在 [Rule] 中整域拒绝，这里只处理「和正常图片共用 CDN」的广告路径（DP 4.1 原样）。
 # 广告图片 → 返回 1x1 透明图，避免广告位裂图
 ^https?://.+\.(pstatp|pglstatp-toutiao)\.com/(obj|img)/web\.business\.image/ reject-img
@@ -260,8 +268,8 @@ DOMAIN-SUFFIX,tanx.com,REJECT  # 阿里妈妈 Tanx 广告交易平台全子域
 
 [Script]
 # api3/api5-normal-sinfonlinea.fqnovel.com：JSON 接口混有开屏广告数据，整站 REJECT 会致首页转圈；用 script 过滤广告字段（与 QX 同策略，原 hongguo-adblock.lpx）
-http-response ^https?:\/\/([a-z0-9-]+\.)?api5-normal-sinfonlinea\.fqnovel\.com\/.* script-path=https://raw.githubusercontent.com/000Nu11/fanqie-qx-rewrite/main/fanqie_ads.js, requires-body=true, timeout=10, tag=番茄开屏过滤-api5
-http-response ^https?:\/\/([a-z0-9-]+\.)?api3-normal-sinfonlinea\.fqnovel\.com\/.* script-path=https://raw.githubusercontent.com/000Nu11/fanqie-qx-rewrite/main/fanqie_ads.js, requires-body=true, timeout=10, tag=番茄开屏过滤-api3
+response if ${url} ~= /^https?:\/\/([a-z0-9-]+\.)?api5-normal-sinfonlinea\.fqnovel\.com\// then script("https://raw.githubusercontent.com/000Nu11/fanqie-qx-rewrite/main/fanqie_ads.js") with enable=${splash_filter}, requires_body=true, timeout=10, tag="番茄开屏过滤-api5"
+response if ${url} ~= /^https?:\/\/([a-z0-9-]+\.)?api3-normal-sinfonlinea\.fqnovel\.com\// then script("https://raw.githubusercontent.com/000Nu11/fanqie-qx-rewrite/main/fanqie_ads.js") with enable=${splash_filter}, requires_body=true, timeout=10, tag="番茄开屏过滤-api3"
 
 [Mitm]
-hostname = %APPEND% *.pstatp.com, api5-normal-sinfonlinea.fqnovel.com, *.api5-normal-sinfonlinea.fqnovel.com, api3-normal-sinfonlinea.fqnovel.com, *.api3-normal-sinfonlinea.fqnovel.com
+hostname = %APPEND% *.ecombdapi.com, open.douyin.com, *.pstatp.com, api5-normal-sinfonlinea.fqnovel.com, *.api5-normal-sinfonlinea.fqnovel.com, api3-normal-sinfonlinea.fqnovel.com, *.api3-normal-sinfonlinea.fqnovel.com
