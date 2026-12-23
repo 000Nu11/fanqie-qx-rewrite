@@ -1,5 +1,5 @@
 #!name = 番茄小说去广告
-#!desc = 合并版：168 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；带 Argument 开关：底部AI互动剧拦截、开屏广告脚本过滤。以后只维护这一份。
+#!desc = 合并版：176 条域名拦截 + Rewrite 广告图路径 5 条 + Script api3/api5 过滤；带 Argument 开关：底部AI互动剧拦截、开屏广告脚本过滤。以后只维护这一份。
 #!author = 000Nu11
 #!homepage = https://github.com/000Nu11/fanqie-qx-rewrite
 #!system = iOS
@@ -8,7 +8,8 @@
 # 更新 2026-11-09：评论区时好时坏（点开偶现网络错误，多点几次能出来），按观察清单先撤 tnc3 批 9 条（tnc3-aliec2/alisc1.snssdk.com、tnc3 toutiaoapi x4、tnc3 bytedance x3）；DOMAIN 165→156 条；若评论区恢复正常，这 9 条不再加回
 # 更新 2026-11-10：用户抓包淘宝广告弹出时同步出现的 10 个阿里/字节域名（lf3-analytics.bytescm.com、o.alicdn.com、ynuf.aliapp.org、umdcv4.taobao.com、gm.mmstat.com、fourier.alibaba/taobao.com、huodong.taobao.com、ud.click.taobao.com、sf3-cdn-tos.douyinstatic.com）；DOMAIN 156→166 条；o.alicdn.com / sf3-cdn-tos.douyinstatic.com 是 CDN，若图片异常先撤这两条；同日补 tanx.com 后缀 1 条（ef-dongfeng.tanx.com:80 漏网），DOMAIN 166→167 条
 # 更新 2026-12-06：+1 tobapplog.ctobsnssdk.com（字节海外 SDK applog 埋点，用户批准加，异常先撤这条）；DOMAIN 167→168 条
-# 更新 2026-12-23：加 Argument 开关（底部AI互动剧拦截 ecombdapi/open.douyin 走 Rewrite reject、开屏脚本过滤 enable 开关），脚本改新语法；DOMAIN 仍 168 条
+# 更新 2026-12-23：ByteDance 对照 +8 条，DOMAIN 168→176 条
+# 更新 2026-12-23：加 Argument 开关（底部AI互动剧拦截 ecombdapi/open.douyin 走 Rewrite reject、开屏脚本过滤 enable 开关），脚本改新语法；DOMAIN 176 条
 #!tag = 番茄小说,去广告
 #!type = normal
 
@@ -238,6 +239,16 @@ DOMAIN,sf3-cdn-tos.douyinstatic.com,REJECT  # 抖音静态 CDN，广告素材嫌
 
 # 2026-11-10 ef-dongfeng.tanx.com:80 漏网（QX 侧 *.tanx.com 正则不容忍 :80 端口、Loon 侧此前无 tanx 规则）；整域后缀拦
 DOMAIN-SUFFIX,tanx.com,REJECT  # 阿里妈妈 Tanx 广告交易平台全子域
+
+# 2026-12-23 blackmatrix7 ByteDance 规则集对照补充 +8（穿山甲DSP/pangle.cn/电商广告/火山埋点/电商素材）
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangle.cn,REJECT
+DOMAIN-SUFFIX,shoppingads.cn,REJECT
+DOMAIN-SUFFIX,volceapplog.com,REJECT
+DOMAIN-SUFFIX,ecombdimg.com,REJECT
+DOMAIN-SUFFIX,ecombdstatic.com,REJECT
+DOMAIN-SUFFIX,ecombdvod.com,REJECT
 
 # 说明：
 # - 合并版（2026-11-07）：fanqie-loon.lpx + hongguo-adblock.lpx + FanQieDP.plugin 三合一，去重后 147 条；以后只维护这一份。
